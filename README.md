@@ -67,16 +67,6 @@ LICENSE                         — MIT
 The submission deck covers **problem, users, dependencies and launch plan**
 (12 slides, 16:9): see [`BolSaathi_Pitch_Deck.pdf`](./BolSaathi_Pitch_Deck.pdf).
 
-## Demo script (for the ≤3 min YouTube video)
-
-1. **Open** — greeting + dashboard with today's numbers (10 s)
-2. **Payment** — *"Ramesh ko 500 rupaye bhejo"* → ambiguity → pick Ramesh Kumar → read-back → Haan → demo PIN → success card (45 s)
-3. **Order** — *"Rahul ke liye do shirts ka order add karo, Friday delivery"* → confirm → stock drops, reminder set (40 s)
-4. **Business** — *"Aaj kitne paise aaye?"* then *"Who hasn't paid me yet?"* (30 s)
-5. **Safety** — *"Collect request accept karo"* → red warning (25 s)
-6. **Fallback** — show typed input / big buttons for low-connectivity users (15 s)
-7. **Close** — one-line impact: voice first, language first, no menus (15 s)
-
 ## Safety notes (for judges)
 
 - No real UPI integration; all payments are simulated and clearly labelled.
