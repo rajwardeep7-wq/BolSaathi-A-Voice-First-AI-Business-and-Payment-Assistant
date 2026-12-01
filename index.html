@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a56db">
+<title>BolSaathi — Voice-First Business &amp; Payment Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <!-- ===== App bar ===== -->
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+          <path d="M5 11a7 7 0 0 0 14 0"></path>
+          <path d="M12 18v3"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>BolSaathi</strong>
+        <small>Boliye, sab ho jayega</small>
+      </span>
+    </div>
+    <button id="langBtn" class="lang-pill" title="Change language">हिन्दी ▾</button>
+  </header>
+
+  <div id="previewBanner" class="banner hidden">
+    <strong>Preview mode:</strong> mic may be blocked inside the preview frame.
+    Use the quick buttons or the typing bar — everything else works the same.
+  </div>
+
+  <!-- ===== Main views ===== -->
+  <main id="main">
+
+    <!-- HOME / VOICE -->
+    <section class="view" id="view-home">
+      <div class="greet card">
+        <h1 id="greetTitle">Namaste! Boliye, kya karna hai?</h1>
+        <p id="greetSub">Mic dabaiye, ya neeche diye buttons se apna kaam chuniye.</p>
+      </div>
+
+      <div id="chat" class="chat" aria-live="polite"></div>
+
+      <div class="chips" id="chips">
+        <button class="chip" data-say="Ramesh ko 500 rupaye bhejo">₹500 Ramesh ko bhejo</button>
+        <button class="chip" data-say="Aaj kitne paise aaye?">Aaj kitne paise aaye?</button>
+        <button class="chip" data-say="Rahul ke liye do shirts ka order add karo, Friday delivery">Order add karo</button>
+        <button class="chip" data-say="Who hasn't paid me yet?">Kaun nahi pay kiya?</button>
+        <button class="chip" data-say="Collect request accept karo">Collect request accept karo</button>
+        <button class="chip" data-say="Kitna stock bacha?">Kitna stock bacha?</button>
+      </div>
+
+      <div class="stats" id="stats"><!-- rendered by JS --></div>
+
+      <div class="card list-card">
+        <div class="card-head">
+          <h2>Aaj ka hisaab</h2>
+          <button class="link" data-goto="payments">Sab dekhein →</button>
+        </div>
+        <div id="recentTx" class="rows"></div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="view hidden" id="view-payments">
+      <h2 class="view-title">Payments &amp; transactions</h2>
+      <div class="stat-strip" id="payStrip"></div>
+      <div class="card list-card">
+        <div class="card-head"><h2>Transaction history</h2></div>
+        <div id="allTx" class="rows"></div>
+      </div>
+      <div class="card list-card">
+        <div class="card-head"><h2>Who hasn't paid me?</h2></div>
+        <div id="pendingRows" class="rows"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="view hidden" id="view-orders">
+      <h2 class="view-title">Orders</h2>
+      <div class="card list-card">
+        <div class="card-head"><h2>Active orders</h2></div>
+        <div id="orderRows" class="rows"></div>
+      </div>
+      <div class="card list-card">
+        <div class="card-head"><h2>Reminders</h2></div>
+        <div id="reminderRows" class="rows"></div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="view hidden" id="view-stock">
+      <h2 class="view-title">Inventory</h2>
+      <div class="card list-card">
+        <div class="card-head"><h2>Stock</h2></div>
+        <div id="stockRows" class="rows"></div>
+      </div>
+    </section>
+
+    <!-- HELP -->
+    <section class="view hidden" id="view-help">
+      <h2 class="view-title">Kya keh sakte hain?</h2>
+      <div class="card">
+        <h3 class="help-h">Payments</h3>
+        <p class="help-p">“Ramesh ko 500 rupaye bhejo” · “Send ₹1,200 to Amit Traders”</p>
+        <h3 class="help-h">Orders</h3>
+        <p class="help-p">“Rahul ke liye do shirts ka order add karo, Friday delivery”</p>
+        <h3 class="help-h">Business</h3>
+        <p class="help-p">“Aaj kitne paise aaye?” · “Who hasn't paid me yet?” · “Kitna stock bacha?”</p>
+        <h3 class="help-h">Records</h3>
+        <p class="help-p">“200 rupaye kharch hua” · “Sale record karo, 900 rupaye”</p>
+        <h3 class="help-h">Safety</h3>
+        <p class="help-p">“Collect request accept karo” — BolSaathi warning dega, kabhi paisa khud approve nahi karega.</p>
+        <h3 class="help-h">Hindi + English + Bengali mix chalega</h3>
+        <p class="help-p">Jaise bolen — “ekta shirt er order add karo, Friday delivery” — samajh jayega.</p>
+      </div>
+      <div class="card safety">
+        <strong>UPI PIN kabhi mat boliye.</strong>
+        BolSaathi sirf demo PIN screen dikhata hai — asli PIN na maangta hai, na record karta hai.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- live transcript while listening -->
+  <div id="liveTranscript" class="live-transcript hidden"><span class="dot"></span><span id="liveText">Suniye…</span></div>
+
+  <!-- typing bar -->
+  <form id="typeForm" class="typebar" autocomplete="off">
+    <input id="typeInput" type="text" placeholder="Yahan likhiye… (jaise: Ramesh ko 500 bhejo)" aria-label="Type a command">
+    <button type="submit" class="type-send" aria-label="Send">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </form>
+
+  <!-- mic FAB -->
+  <div class="fab-wrap">
+    <button id="micBtn" class="mic" aria-label="Boliye">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+        <path d="M5 11a7 7 0 0 0 14 0"></path>
+        <path d="M12 18v3"></path>
+      </svg>
+    </button>
+    <span id="micLabel" class="mic-label hidden">Suniye…</span>
+  </div>
+
+  <!-- bottom nav -->
+  <nav class="bottomnav" id="bottomnav">
+    <button class="nav-btn active" data-view="home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>Ghar</span>
+    </button>
+    <button class="nav-btn" data-view="payments">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>
+      <span>Payments</span>
+    </button>
+    <span class="nav-gap" aria-hidden="true"></span>
+    <button class="nav-btn" data-view="orders">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Orders</span>
+    </button>
+    <button class="nav-btn" data-view="stock">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>
+      <span>Stock</span>
+    </button>
+    <button class="nav-btn" data-view="help">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      <span>Help</span>
+    </button>
+  </nav>
+
+  <!-- fallback sheet -->
+  <div id="fallback" class="sheet hidden" role="dialog" aria-label="Quick choices">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <strong>Bade buttons se chuniye</strong>
+      <button id="fallbackClose" class="x" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-group">
+      <span class="sheet-label">Action</span>
+      <div class="sheet-grid" id="fbActions">
+        <button class="big-btn" data-say="Payment bhejo">Pay</button>
+        <button class="big-btn" data-say="Order add karo">Order</button>
+        <button class="big-btn" data-say="Aaj kitne paise aaye?">Earnings</button>
+        <button class="big-btn" data-say="Who hasn't paid me yet?">Pending</button>
+        <button class="big-btn" data-say="Kitna stock bacha?">Stock</button>
+        <button class="big-btn" data-say="200 rupaye kharch hua">Expense</button>
+      </div>
+    </div>
+    <div class="sheet-group" id="fbContactGroup">
+      <span class="sheet-label">Contact</span>
+      <div class="sheet-grid" id="fbContacts"></div>
+    </div>
+    <div class="sheet-group">
+      <span class="sheet-label">Amount</span>
+      <div class="sheet-grid" id="fbAmounts">
+        <button class="big-btn" data-say="100 rupaye bhejo">₹100</button>
+        <button class="big-btn" data-say="500 rupaye bhejo">₹500</button>
+        <button class="big-btn" data-say="1000 rupaye bhejo">₹1,000</button>
+        <button class="big-btn" data-say="5000 rupaye bhejo">₹5,000</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- simulated UPI PIN modal -->
+  <div id="pinModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Simulated UPI PIN">
+    <div class="modal-card">
+      <div class="pin-badge">SIMULATED · DEMO ONLY</div>
+      <h3>Demo UPI PIN</h3>
+      <p class="pin-note">Asli UPI PIN yahan kabhi mat likhiye ya boliye. Ye prototype sirf flow dikhata hai.</p>
+      <div class="pin-dots" id="pinDots">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="keypad" id="keypad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="clear" class="k-fn">Clear</button><button data-k="0">0</button><button data-k="back" class="k-fn">⌫</button>
+      </div>
+      <button id="pinCancel" class="pin-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="nlp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

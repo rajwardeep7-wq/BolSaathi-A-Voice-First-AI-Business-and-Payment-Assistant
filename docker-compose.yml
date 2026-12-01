@@ -1,0 +1,11 @@
+# BolSaathi — start everything with one command:
+#   docker compose up -d
+# Then open http://localhost:8080
+services:
+  bolsaathi:
+    build: .
+    image: bolsaathi:1.0
+    container_name: bolsaathi
+    ports:
+      - "8080:80"
+    restart: unless-stopped
