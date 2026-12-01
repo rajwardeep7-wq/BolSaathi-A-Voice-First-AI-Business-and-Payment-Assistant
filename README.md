@@ -65,7 +65,8 @@ LICENSE                         — MIT
 ## Pitch deck
 
 The submission deck covers **problem, users, dependencies and launch plan**
-(12 slides, 16:9): see [`BolSaathi_Pitch_Deck.pdf`](./BolSaathi_Pitch_Deck.pdf).
+(12 slides, 16:9): see [`BolSaathi_Pitch_Deck.pdf`]([BolSaathi_Pitch_Deck.pdf]
+).
 
 ## Safety notes (for judges)
 
